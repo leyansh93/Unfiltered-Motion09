@@ -1982,6 +1982,66 @@ body.landing-clean[data-theme] .brand-center img{display:block!important;width:3
   body.landing-clean .client-logos { animation: none !important; }
 }
 
+
+
+/* MOBILE CLIENT MARQUEE — compact marks, continuous horizontal scroll */
+@media (max-width: 640px) {
+  body.landing-clean .hero-clients {
+    width: 100% !important;
+    overflow: hidden !important;
+    position: relative !important;
+    margin-top: 34px !important;
+    padding-top: 18px !important;
+  }
+  body.landing-clean .hero-clients-label {
+    margin-bottom: 12px !important;
+    font-size: 10px !important;
+  }
+  body.landing-clean .client-logos {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: max-content !important;
+    max-width: none !important;
+    gap: 18px !important;
+    animation: clientDrift 48s linear infinite !important;
+    will-change: transform;
+  }
+  body.landing-clean .client-logo,
+  body.landing-clean .client-logo.client-logo-art {
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-width: 76px !important;
+    min-height: 42px !important;
+    gap: 4px !important;
+    opacity: .78 !important;
+  }
+  body.landing-clean .client-logo img {
+    width: auto !important;
+    max-width: 58px !important;
+    height: 18px !important;
+    object-fit: contain !important;
+  }
+  body.landing-clean .client-logo.client-logo-art img {
+    width: auto !important;
+    max-width: 30px !important;
+    height: 22px !important;
+  }
+  body.landing-clean .client-logo span,
+  body.landing-clean .client-logo .client-mark-name {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+  }
+  body.landing-clean .hero-clients:hover .client-logos {
+    animation-play-state: paused !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.landing-clean .client-logos { animation: none !important; }
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
