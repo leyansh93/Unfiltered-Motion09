@@ -1839,6 +1839,149 @@ body.landing-clean #testimonials .testimonial-intro h2{font-family:Georgia,"Time
 body.landing-clean #testimonials .testimonial-intro h2{font-family:var(--ui-sans)!important;font-weight:650!important;letter-spacing:-.065em!important;line-height:.95!important}body.landing-clean #testimonials .testimonial-intro h2 span{font-family:var(--ui-sans)!important;font-style:normal!important;font-weight:500!important;color:var(--muted-text)!important}body.landing-clean[data-theme] .client-logos{gap:clamp(18px,2.4vw,34px)!important}body.landing-clean[data-theme] .client-logo{min-width:112px!important}body.landing-clean[data-theme] .theme-toggle{position:relative!important;z-index:3!important;pointer-events:auto!important;touch-action:manipulation;cursor:pointer!important}
 .brand-center img.logo-build{animation:brandMarkBuild 1.3s cubic-bezier(.18,.72,.22,1) both!important;transform-origin:50% 50%;will-change:clip-path,transform,filter}@keyframes brandMarkBuild{0%{clip-path:inset(0 100% 0 0);opacity:0;transform:translateX(-3px) scale(.86);filter:brightness(1.5) drop-shadow(0 0 5px rgba(37,99,255,.34))}58%{clip-path:inset(0 0 0 0);opacity:1;transform:translateX(0) scale(1.12);filter:brightness(1.16) drop-shadow(0 0 4px rgba(37,99,255,.24))}82%{transform:scale(1.05)}100%{clip-path:inset(0);opacity:1;transform:scale(1);filter:none}}@media(prefers-reduced-motion:reduce){.brand-center img.logo-build{animation:none!important;clip-path:none!important;filter:none!important;transform:none!important;will-change:auto}}
 body.landing-clean[data-theme] .brand-center img{display:block!important;width:38px!important;height:30px!important;object-fit:contain!important;object-position:center!important;padding:0!important;border:0!important;border-radius:0!important;image-rendering:auto!important}@media(max-width:760px){body.landing-clean[data-theme] .brand-center img{width:33px!important;height:27px!important}}
+
+/* ─── MOBILE REFINEMENT · DEC 2026 ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 18px; }
+  body.landing-clean { overflow-x: clip; }
+  body.landing-clean .wrap { width: 100%; padding-left: 20px; padding-right: 20px; }
+  body.landing-clean section,
+  body.landing-clean main,
+  body.landing-clean footer { max-width: 100%; }
+  body.landing-clean img,
+  body.landing-clean video,
+  body.landing-clean iframe { max-width: 100%; }
+
+  /* Header */
+  body.landing-clean .clean-nav { position: absolute; }
+  body.landing-clean .nav-rail {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; padding: 15px 18px;
+  }
+  body.landing-clean .site-label { max-width: 82px; white-space: normal; font-size: 7px; line-height: 1.35; }
+  body.landing-clean .brand-center { font-size: 12px; gap: 6px; }
+  body.landing-clean .brand-center img { width: 22px; height: 22px; }
+  body.landing-clean .nav-tools { display: flex; align-items: center; gap: 6px; }
+  body.landing-clean .nav-time { display: none; }
+  body.landing-clean .theme-toggle { padding: 7px 9px; font-size: 9px; }
+
+  /* Hero */
+  body.landing-clean .hero-clean {
+    min-height: 760px; min-height: max(760px, 100svh);
+    height: auto; padding: 112px 20px 92px;
+    align-items: center;
+  }
+  body.landing-clean .hero-shell {
+    width: 100%; max-width: 520px; transform: none;
+  }
+  body.landing-clean .hero-title {
+    max-width: 520px; font-size: clamp(34px, 9vw, 44px);
+    line-height: .99; letter-spacing: -.065em;
+  }
+  body.landing-clean .hero-copy {
+    max-width: 340px; margin-top: 16px; font-size: 13px; line-height: 1.55;
+  }
+  body.landing-clean .hero-actions {
+    width: 100%; flex-wrap: wrap; gap: 9px; margin-top: 20px;
+  }
+  body.landing-clean .hero-button {
+    min-height: 42px; padding: 0 17px; font-size: 11px;
+  }
+  body.landing-clean .hero-clients { margin-top: 42px; }
+  body.landing-clean .hero-clients-label { font-size: 9px; margin-bottom: 14px; }
+  body.landing-clean .client-logos {
+    width: 100%; max-width: 360px; column-gap: 18px; row-gap: 14px;
+  }
+  body.landing-clean .client-logo { min-height: 20px; }
+  body.landing-clean .client-logo img { max-width: 62px; height: 15px; }
+  body.landing-clean .client-logo span { font-size: 10px; }
+  body.landing-clean .hero-skyline { width: 175vw; bottom: -5px; opacity: .56; }
+  body.landing-clean .digital-field,
+  body.landing-clean #pCanvas { height: 100%; opacity: .48; }
+  body.landing-clean .hero-bottomline {
+    left: 20px; right: 20px; bottom: 15px; gap: 8px;
+    font-size: 7px; line-height: 1.4;
+  }
+
+  /* Section rhythm and headings */
+  body.landing-clean #works,
+  body.landing-clean #case-studies,
+  body.landing-clean #services,
+  body.landing-clean #process,
+  body.landing-clean #faq,
+  body.landing-clean #contact,
+  body.landing-clean #about { padding-top: 76px; padding-bottom: 76px; }
+  body.landing-clean .display,
+  body.landing-clean #works .display,
+  body.landing-clean #case-studies .display,
+  body.landing-clean #services .display,
+  body.landing-clean #process .display,
+  body.landing-clean #faq .display,
+  body.landing-clean #contact .display {
+    font-size: clamp(36px, 10vw, 48px); line-height: .98;
+    letter-spacing: -.065em; overflow-wrap: anywhere;
+  }
+  body.landing-clean .body-lg { font-size: 14px; line-height: 1.65; }
+  body.landing-clean .works-top,
+  body.landing-clean .case-head,
+  body.landing-clean .process-top { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  body.landing-clean .works-top-right { text-align: left; align-items: flex-start; }
+  body.landing-clean .works-count { font-size: 52px; }
+
+  /* Portfolio and case-study cards */
+  body.landing-clean .works-grid,
+  body.landing-clean .case-grid,
+  body.landing-clean .showcase-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 16px; }
+  body.landing-clean .case-card:first-child { grid-column: auto; }
+  body.landing-clean .work-card,
+  body.landing-clean .case-card { min-width: 0; border-radius: 12px; }
+  body.landing-clean .work-video,
+  body.landing-clean .case-media { width: 100%; }
+  body.landing-clean .work-meta,
+  body.landing-clean .case-info { padding-left: 15px; padding-right: 15px; }
+
+  /* Process, testimonials and FAQ */
+  body.landing-clean .p-step { grid-template-columns: 26px minmax(0,1fr) 14px; gap: 11px; }
+  body.landing-clean .p-title { font-size: 16px; }
+  body.landing-clean .testimonial-wrap { grid-template-columns: 1fr; gap: 25px; }
+  body.landing-clean .testimonial-intro h2 { font-size: clamp(38px, 10vw, 48px); }
+  body.landing-clean .testimonial-board { width: 100%; min-width: 0; padding: 16px 14px; }
+  body.landing-clean .feedback-slot { grid-template-columns: 20px minmax(0,1fr) 14px; gap: 9px; }
+  body.landing-clean .testimonial-board-foot { flex-wrap: wrap; font-size: 8px; }
+  body.landing-clean .faq-wrap { grid-template-columns: 1fr; gap: 24px; }
+
+  /* Contact form: comfortable tap targets and no cramped columns */
+  body.landing-clean .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  body.landing-clean .f-row { grid-template-columns: 1fr; gap: 16px; }
+  body.landing-clean .glass-form { width: 100%; min-width: 0; padding: 0; }
+  body.landing-clean input,
+  body.landing-clean select,
+  body.landing-clean textarea { width: 100%; min-width: 0; font-size: 16px; }
+  body.landing-clean .btn-submit,
+  body.landing-clean .hero-button { min-height: 44px; }
+
+  /* Footer */
+  body.landing-clean .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 18px; padding-bottom: 42px; }
+  body.landing-clean .footer-about { grid-column: 1 / -1; }
+  body.landing-clean .footer-wordmark { font-size: 18vw; letter-spacing: -.1em; }
+  body.landing-clean .studio-footer { padding-top: 48px; }
+  body.landing-clean .foot-bottom { flex-wrap: wrap; gap: 10px; }
+}
+@media (max-width: 390px) {
+  body.landing-clean .wrap { padding-left: 17px; padding-right: 17px; }
+  body.landing-clean .nav-rail { padding-left: 15px; padding-right: 15px; }
+  body.landing-clean .site-label { max-width: 66px; font-size: 6px; }
+  body.landing-clean .brand-center { font-size: 11px; }
+  body.landing-clean .hero-clean { padding-left: 17px; padding-right: 17px; }
+  body.landing-clean .hero-title { font-size: clamp(32px, 9.2vw, 37px); }
+  body.landing-clean .hero-button { padding: 0 13px; font-size: 10px; }
+  body.landing-clean .footer-main { column-gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.landing-clean .hero-skyline,
+  body.landing-clean .client-logos { animation: none !important; }
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
