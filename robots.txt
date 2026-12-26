@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://unfilteredmotion.com/sitemap.xml
+Sitemap: https://www.unfilteredmotion.com/sitemap.xml
