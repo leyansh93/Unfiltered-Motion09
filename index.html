@@ -1983,6 +1983,7 @@ body.landing-clean[data-theme] .brand-center img{display:block!important;width:3
                 <span class="f-err" id="fm-err" role="alert">Please describe your project.</span>
               </div>
               <input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text">
+              <p id="form-global-error" role="alert" aria-live="polite" style="display:none;color:#ef7777;font-size:13px;line-height:1.5;margin:0 0 12px"></p>
               <button class="btn-submit" id="subBtn" type="submit">Send message <span aria-hidden="true">↗</span></button>
               <p class="f-note">We'll reply within 24 hours.</p>
             </form>
@@ -2307,7 +2308,10 @@ if(form) form.addEventListener('submit',async e=>{
   const data={name:document.getElementById('fn').value.trim(),email:document.getElementById('fe').value.trim(),company:'',budget:document.getElementById('fb').value,project_type:'',timeline:'',message:document.getElementById('fm').value.trim(),_subject:'New project inquiry — '+document.getElementById('fn').value.trim(),_replyto:document.getElementById('fe').value.trim()};
   try{
     // EmailJS — service_9ul4f0u
-    await emailjs.send('service_9ul4f0u', 'template_ze28tqg', {
+    if (!window.emailjs || typeof window.emailjs.send !== 'function') {
+      throw new Error('The EmailJS library did not load. Please refresh and try again.');
+    }
+    await window.emailjs.send('service_9ul4f0u', 'template_ze28tqg', {
       from_name:    data.name,
       from_email:   data.email,
       company:      data.company,
@@ -2326,8 +2330,13 @@ if(form) form.addEventListener('submit',async e=>{
     subBtn.classList.remove('loading');
     subBtn.textContent='Send message';
     const errBox=document.getElementById('form-global-error');
-    if(errBox){errBox.textContent='Something went wrong. Please email contact@unfilteredmotion.com directly.';errBox.style.display='block';}
-    else{alert('Something went wrong. Please email contact@unfilteredmotion.com');}
+    const detail = err && (err.text || err.message) ? String(err.text || err.message) : 'Email delivery failed. Please try again in a moment.';
+    if(errBox){
+      errBox.textContent='We could not send your message. '+detail+' If it keeps happening, email contact@unfilteredmotion.com.';
+      errBox.style.display='block';
+    } else {
+      alert('We could not send your message. Please email contact@unfilteredmotion.com directly.');
+    }
   }
 });
 
