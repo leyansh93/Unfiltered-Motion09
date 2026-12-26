@@ -32,9 +32,7 @@
   "areaServed": "Worldwide",
   "knowsAbout": ["SaaS product launch videos", "Product demo videos", "Motion design", "UI animation", "Startup explainer videos"],
   "sameAs": [
-    "https://www.instagram.com/unfiltered_motion09/",
-    "https://x.com",
-    "https://www.linkedin.com"
+    "https://x.com"
   ]
 }
 </script>
@@ -2172,6 +2170,17 @@ body.landing-clean[data-theme] .brand-center img{display:block!important;width:3
                 </div>
               </div>
               <div class="f-group">
+                <label for="fpt">What do you need?</label>
+                <select id="fpt" name="project_type">
+                  <option value="Motion design">Motion design</option>
+                  <option value="SaaS product launch video">SaaS product launch video</option>
+                  <option value="Product demo video">Product demo video</option>
+                  <option value="UI animation">UI animation</option>
+                  <option value="Startup explainer video">Startup explainer video</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="f-group">
                 <label for="fb">Budget for launch + distribution</label>
                 <select id="fb" name="budget">
                   <option value="$700–$1.5K">$700 – $1.5K</option>
@@ -2253,14 +2262,12 @@ body.landing-clean[data-theme] .brand-center img{display:block!important;width:3
         <a href="https://calendly.com/leyanshedits-business93/30min" target="_blank" rel="noopener">Book a call</a>
       </div>
     </div>
-    <div class="footer-socials" aria-label="Founder and studio social links">
+    <div class="footer-socials" aria-label="Founder and studio X profiles">
     <div class="footer-social-group">
       <span class="footer-social-kicker">FOUNDER &amp; CEO</span>
       <strong>Leyansh</strong>
       <div class="footer-social-links">
         <a class="social-link is-unconfigured" href="#" data-social-key="founder-x" aria-disabled="true" title="Founder X profile link to be configured">X <span aria-hidden="true">↗</span></a>
-        <a class="social-link" href="https://www.instagram.com/unfiltered_motion09/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-        <a class="social-link" href="https://in.linkedin.com/in/leyansh-sahu-935953323" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="footer-social-group">
@@ -2268,8 +2275,6 @@ body.landing-clean[data-theme] .brand-center img{display:block!important;width:3
       <strong>Unfiltered Motion Studio</strong>
       <div class="footer-social-links">
         <a class="social-link is-unconfigured" href="#" data-social-key="studio-x" aria-disabled="true" title="Studio X profile link to be configured">X <span aria-hidden="true">↗</span></a>
-        <a class="social-link is-unconfigured" href="#" data-social-key="studio-instagram" aria-disabled="true" title="Studio Instagram profile link to be configured">Instagram <span aria-hidden="true">↗</span></a>
-        <a class="social-link is-unconfigured" href="#" data-social-key="studio-linkedin" aria-disabled="true" title="Studio LinkedIn page link to be configured">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
@@ -2509,7 +2514,7 @@ if(form) form.addEventListener('submit',async e=>{
   if(!ok){const fi=form.querySelector('[aria-invalid="true"]');if(fi)fi.focus();return}
   if(subBtn.disabled) return; // prevent double submit
   subBtn.disabled=true; subBtn.classList.add('loading'); subBtn.textContent='Sending';
-  const data={name:document.getElementById('fn').value.trim(),email:document.getElementById('fe').value.trim(),company:'',budget:document.getElementById('fb').value,project_type:'',timeline:'',message:document.getElementById('fm').value.trim(),_subject:'New project inquiry — '+document.getElementById('fn').value.trim(),_replyto:document.getElementById('fe').value.trim()};
+  const data={name:document.getElementById('fn').value.trim(),email:document.getElementById('fe').value.trim(),company:'',budget:document.getElementById('fb').value,project_type:document.getElementById('fpt').value,timeline:'',message:document.getElementById('fm').value.trim(),_subject:'New project inquiry — '+document.getElementById('fn').value.trim(),_replyto:document.getElementById('fe').value.trim()};
   try{
     // EmailJS — service_9ul4f0u
     if (!window.emailjs || typeof window.emailjs.send !== 'function') {
