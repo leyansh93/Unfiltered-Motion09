@@ -41,7 +41,9 @@
     .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
     header{border-bottom:1px solid var(--line)}
     nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-weight:700;letter-spacing:-.03em;text-decoration:none}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+    .brand img{display:block;width:30px;height:30px;object-fit:contain}
+    .brand span{font-size:14px;letter-spacing:-.025em}
     .navlinks{display:flex;gap:26px;align-items:center;font-size:13px;color:var(--muted)}
     .navlinks a{text-decoration:none}
     .button{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-size:13px;font-weight:650}
@@ -74,7 +76,7 @@
   <header>
     <div class="wrap">
       <nav aria-label="Main navigation">
-        <a class="brand" href="/">UNFILTERED MOTION</a>
+        <a class="brand" href="/" aria-label="Unfiltered Motion Studio home"><img src="/favicon.svg" alt=""><span>Unfiltered Motion Studio</span></a>
         <div class="navlinks">
           <a href="/#works">Work</a>
           <a href="/#about">Studio</a>
